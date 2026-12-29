@@ -1,119 +1,75 @@
 <div class="about-page">
+  <!-- =========================
+       PAGE HEADER
+  ========================== -->
+
   <header class="about-header">
-    <p class="about-eyebrow">OUR STORY</p>
-    <h1>About Us</h1>
-    <p class="about-title-cn">关于我们</p>
+    <h1>Our Story</h1>
+
+    <p class="about-title-cn" lang="zh-Hans">我们的故事</p>
+
     <p>Eight years, one very persistent car, and a lot of adventures later.</p>
   </header>
 
   <!-- =========================
-       MANDARIN STORY
+    STORY
   ========================== -->
 
-  <section class="about-story">
-    <div class="about-photo-wrapper">
-      <img
-        class="about-photo about-photo-first"
-        src="assets/about-us-1.jpg"
-        alt="Maribelle and Sylvester"
-      />
-    </div>
+  <div class="about-story-grid">
+    <article class="about-story" lang="en">
+      <div class="about-photo-wrapper">
+        <img
+          class="about-photo"
+          src="assets/about-us-1.jpg"
+          alt="Maribelle, Sylvester and their cat with the car that started their story"
+          width="1080"
+          height="810"
+          decoding="async"
+        />
+      </div>
 
-    <div class="about-copy">
-      <p class="story-language">我们的故事</p>
+      <div class="about-copy">
+        <h2>It all started with a second-hand car.</h2>
 
-      <h2>我们的故事，是从一辆二手车开始的。</h2>
+        <p>
+          After her first semester in Kelowna, Canada, Maribelle finally saved
+          enough money to buy a used car. The only problem? She knew absolutely
+          nothing about cars. So she reached out to Sylvester, a fellow
+          Malaysian she knew through mutual friends, and apparently the most
+          qualified used-car expert she knew.
+        </p>
 
-      <p class="cn-story">
-        在加拿大 Kelowna 读完第一个学期后，Maribelle 终于存够了钱，
-        想买一辆二手车。不过，她对车真的完全不懂。 刚好她认识
-        Sylvester——两人有共同的朋友，又同样来自马来西亚，
-        所以就找他帮忙给点意见，看看应该买什么车比较好。
-      </p>
+        <p>
+          She asked for car advice. He gave her a little more attention than
+          expected. Within a month, they were officially together.
+        </p>
 
-      <p class="cn-story">
-        本来只是问问车的事情，结果 Sylvester 好像有点热心过头了。😂
-        两个人就这样越聊越多，慢慢熟了起来。
-        没想到才过了一个月，就这样在一起了。
-      </p>
+        <p>
+          Eight years later, the relationship is still going strong — and so is
+          the car. It has travelled more than 4,000 km across Canada, from
+          Kelowna to Winnipeg and eventually Toronto. Ironically, Sylvester is
+          the one driving it these days, mostly to the airport for work.
+        </p>
 
-      <p class="cn-story">
-        八年后，我们还在一起，那辆车竟然也还在！
-        这些年来，它陪着我们在加拿大跑了超过 4,000 公里， 从 Kelowna 到
-        Winnipeg，再一路来到 Toronto。 最好笑的是，现在这辆车反而是 Sylvester
-        在开， 而且大多数时候都是拿来开去机场上班。
-      </p>
+        <p class="about-punchline">
+          So technically, Maribelle bought a car and somehow got a husband too.
+          Not a bad deal.
+        </p>
+      </div>
+    </article>
+  </div>
 
-      <p class="about-punchline cn-punchline">
-        所以这样算起来，Maribelle 当年买了一辆二手车，
-        最后还附送一个老公。好像还蛮值得的。😂
-      </p>
-    </div>
-  </section>
-
-  <div class="about-divider">
+  <div class="about-divider" aria-hidden="true">
     <span>✦</span>
   </div>
 
   <!-- =========================
-       ENGLISH STORY
+       PHOTO GALLERY
   ========================== -->
-
-  <section class="about-story about-story-reverse">
-    <div class="about-photo-wrapper">
-      <img
-        class="about-photo about-photo-second"
-        src="assets/about-us-2.jpg"
-        alt="Maribelle and Sylvester"
-      />
-    </div>
-
-    <div class="about-copy">
-      <p class="story-language">OUR STORY</p>
-
-      <h2>It all started with a second-hand car.</h2>
-
-      <p>
-        After one semester in Kelowna, Canada, Maribelle finally saved enough
-        money to buy one — but knew absolutely nothing about cars. So she
-        reached out to Sylvester, a mutual friend, fellow Malaysian, and
-        apparently the most qualified used-car expert she knew.
-      </p>
-
-      <p>
-        She asked for car advice. He gave her more attention than expected. One
-        thing led to another, and within a month, they were officially together.
-      </p>
-
-      <p>
-        Eight years later, the relationship is still going strong — and so is
-        the car. It has travelled more than 4,000 km across Canada, from Kelowna
-        to Winnipeg and now Toronto. Ironically, Sylvester is the one driving it
-        these days, mostly to the airport for work.
-      </p>
-
-      <p class="about-punchline">
-        So technically, Maribelle bought a car and somehow got a husband too.
-        Not a bad deal.
-      </p>
-    </div>
-  </section>
-
-  <div class="about-divider">
-    <span>✦</span>
-  </div>
-
-  <!-- =========================
-     PHOTO CAROUSEL
-========================== -->
 
   <section class="about-gallery" aria-labelledby="gallery-title">
     <header class="gallery-heading">
-      <p class="about-eyebrow">A FEW MOMENTS ALONG THE WAY</p>
-
-      <h2 id="gallery-title">Our Adventures Together</h2>
-
-      <p class="gallery-title-cn">一路走来的点滴</p>
+      <h2 id="gallery-title">Through the Years</h2>
     </header>
 
     <div
@@ -127,86 +83,56 @@
           <figure class="carousel-slide">
             <img
               src="assets/moment1.jpg"
-              alt="Maribelle and Sylvester Peyto Lake"
+              alt="Maribelle and Sylvester at Peyto Lake"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Peyto Lake, Canada</span>
-              <!-- <span class="caption-cn">里斯本 · 2026</span> -->
-            </figcaption>
+            <figcaption>Peyto Lake, Canada</figcaption>
           </figure>
 
           <figure class="carousel-slide">
             <img
               src="assets/moment3.jpg"
-              alt="Maribelle and Sylvester celebrating together"
+              alt="Maribelle and Sylvester together at Peyto Lake"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Peyto Lake, Canada</span>
-            </figcaption>
+            <figcaption>Peyto Lake, Canada</figcaption>
           </figure>
 
           <figure class="carousel-slide">
             <img
               src="assets/moment2.jpg"
-              alt="Maribelle and Sylvester travelling together"
+              alt="Maribelle and Sylvester at Lake Louise"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Lake Louise, Canada</span>
-              <!-- <span class="caption-cn">属于我们的其中一场小冒险</span> -->
-            </figcaption>
+            <figcaption>Lake Louise, Canada</figcaption>
           </figure>
 
           <figure class="carousel-slide">
             <img
               src="assets/moment4.jpg"
-              alt="Maribelle and Sylvester in Moraine Lake"
+              alt="Maribelle and Sylvester at Moraine Lake"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Moraine Lake, Canada · 2019</span>
-              <!-- <span class="caption-cn">迪士尼乐园</span> -->
-            </figcaption>
+            <figcaption>Moraine Lake, Canada · 2019</figcaption>
           </figure>
 
-          <figure class="carousel-slide">
+          <figure class="carousel-slide portrait-slide">
             <img
               src="assets/moment5.jpg"
-              alt="Maribelle and Sylvester in Canada's Wonderland"
+              alt="Maribelle and Sylvester at Canada's Wonderland"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Canada's Wonderland · 2023</span>
-              <!-- <span class="caption-cn">迪士尼乐园</span> -->
-            </figcaption>
+            <figcaption>Canada's Wonderland · 2023</figcaption>
           </figure>
 
-          <figure class="carousel-slide">
+          <figure class="carousel-slide portrait-slide">
             <img
               src="assets/moment6.jpg"
-              alt="Maribelle and Sylvester on Disney holiday"
+              alt="Maribelle and Sylvester at Disney World"
+              decoding="async"
             />
-
-            <figcaption>
-              <span>Disney World · 2024</span>
-            </figcaption>
+            <figcaption>Disney World · 2024</figcaption>
           </figure>
-
-          <!-- 
-          <figure class="carousel-slide">
-            <img
-              src="assets/moment-6.jpg"
-              alt="Maribelle and Sylvester together"
-              
-            />
-
-            <figcaption>
-              <span>Eight years and counting</span>
-              <span class="caption-cn">八年了，故事还在继续</span>
-            </figcaption>
-          </figure> -->
         </div>
       </div>
 
@@ -232,7 +158,7 @@
     </div>
   </section>
 
-  <div class="about-divider">
+  <div class="about-divider" aria-hidden="true">
     <span>✦</span>
   </div>
 
@@ -240,44 +166,54 @@
        FUN Q&A
   ========================== -->
 
-  <section class="about-fun">
-    <p class="about-eyebrow">A FEW THINGS ABOUT US</p>
+  <section class="about-fun" aria-labelledby="fun-title">
+    <header class="gallery-heading">
+      <h2 id="fun-title">A Few Things About Us</h2>
+
+      <p class="gallery-title-cn" lang="zh-Hans">关于我们的小趣事</p>
+    </header>
 
     <div class="about-qa">
       <div class="qa-item">
         <h3>
-          你们一起去过最难忘的旅行是哪一次？
+          <span lang="zh-Hans"> 你们一起去过最难忘的旅行是哪一次？ </span>
+
           <span class="qa-en">
             What’s the most memorable trip you’ve taken together?
           </span>
         </h3>
 
-        <p>
-          2026年5月，我们临时决定飞去
-          Lisbon。原本只是一次说走就走的候补旅行，没想到天气超好，整个行程轻轻松松，一切都出奇地顺利！
-          <span class="qa-en">
-            A spontaneous standby trip to Lisbon in May 2026 — perfect weather,
-            zero stress, and somehow everything worked out!
-          </span>
+        <p lang="zh-Hans">
+          2026年5月，我们临时决定飞去 Lisbon。 原本只是一次说走就走的候补旅行，
+          没想到天气超好，整个行程轻轻松松， 一切都出奇地顺利！
+        </p>
+
+        <p class="qa-en">
+          A spontaneous standby trip to Lisbon in May 2026 — perfect weather,
+          zero stress, and somehow everything worked out!
         </p>
       </div>
 
       <div class="qa-item">
         <h3>
-          谁负责倒垃圾？
-          <span class="qa-en">Who takes out the trash?</span>
+          <span lang="zh-Hans"> 谁负责倒垃圾？ </span>
+
+          <span class="qa-en"> Who takes out the trash? </span>
         </h3>
 
-        <p>
-          Sylvester —— 这个不用问，肯定是他啦。😂
-          <span class="qa-en"> Sylvester — this is not up for debate.</span>
-        </p>
+        <p lang="zh-Hans">Sylvester —— 这个不用问，肯定是他啦。</p>
+
+        <p class="qa-en">Sylvester — this is not up for debate.</p>
       </div>
     </div>
   </section>
 </div>
 
+<!-- =========================
+     WEBSITE DESIGNER CREDIT
+========================== -->
+
 <footer class="site-credit">
-  <span>Website designed & built</span>
+  <span>Website designed &amp; built</span>
   <span>by Maribelle ♡</span>
 </footer>

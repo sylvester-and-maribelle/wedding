@@ -1,115 +1,78 @@
 /* =========================
-   ABOUT US
+   OUR STORY PAGE
 ========================= */
 
 .about-page {
-  max-width: 900px;
+  width: 100%;
+  max-width: 1120px;
+
   margin: 0 auto;
-  padding: 70px 40px 0px;
+  padding: 70px 48px 0;
 
-  background-color: #fffcf5;
+  background-color: var(--background);
 }
 
 /* =========================
-   HEADER
+   STORY LAYOUT
 ========================= */
 
-.about-header {
-  text-align: center;
-  margin-bottom: 70px;
+.about-story-grid {
+  width: 100%;
 }
-
-.about-eyebrow {
-  margin: 11px 0;
-
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 5px;
-
-  color: var(--wedding-yellow);
-}
-
-.about-header h1 {
-  margin: 0;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 60px;
-  line-height: 1;
-  font-weight: 900;
-
-  color: var(--wedding-blue-dark);
-}
-
-.about-title-cn {
-  margin: 9px 0 0;
-
-  font-family: 'Noto Serif SC', serif;
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 4px;
-
-  color: var(--wedding-blue);
-}
-
-.about-header > p:last-child {
-  margin-top: 20px;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  font-style: italic;
-
-  color: #5f5a54;
-}
-
-/* =========================
-   STORY
-========================= */
 
 .about-story {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 65px;
-  align-items: center;
-}
 
-/* second story section */
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, 1fr);
 
-.about-story-reverse {
-  grid-template-columns: 1.05fr 0.95fr;
-}
+  align-items: start;
 
-.about-story-reverse .about-photo-wrapper {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.about-story-reverse .about-copy {
-  grid-column: 1;
-  grid-row: 1;
+  gap: clamp(40px, 5vw, 64px);
 }
 
 /* =========================
-   PHOTO
+   STORY PHOTOGRAPHS
 ========================= */
 
 .about-photo-wrapper {
   position: relative;
+  width: 100%;
 }
+
+/* Top-left yellow border */
 
 .about-photo-wrapper::before {
   content: '';
 
   position: absolute;
-  top: -12px;
-  left: -12px;
+  top: -10px;
+  left: -10px;
 
-  width: 55%;
-  height: 55%;
+  width: 50%;
+  height: 50%;
 
   border-top: 2px solid var(--wedding-yellow);
   border-left: 2px solid var(--wedding-yellow);
+
+  pointer-events: none;
+}
+
+/* Bottom-right yellow border */
+
+.about-photo-wrapper::after {
+  content: '';
+
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+
+  width: 50%;
+  height: 50%;
+
+  border-bottom: 2px solid var(--wedding-yellow);
+  border-right: 2px solid var(--wedding-yellow);
 
   pointer-events: none;
 }
@@ -119,108 +82,105 @@
   z-index: 1;
 
   display: block;
+
   width: 100%;
+  height: auto;
 
-  border-radius: 3px;
-  object-fit: cover;
-}
+  aspect-ratio: 4 / 3;
 
-/* First photo — Mandarin story */
-.about-photo-first {
-  aspect-ratio: 1 / 1;
-  object-position: center center;
-}
+  object-fit: contain;
 
-/* Second photo — English story */
-.about-photo-second {
-  aspect-ratio: 1 / 1;
-  object-position: right center;
+  border-radius: 0;
 }
 
 /* =========================
-   STORY TEXT
+   STORY HEADINGS
 ========================= */
-
-.story-language {
-  margin: 0 0 12px !important;
-
-  font-family: 'Montserrat', 'Noto Serif SC', sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 600 !important;
-  line-height: 1.4 !important;
-
-  letter-spacing: 3px;
-
-  color: var(--wedding-yellow) !important;
-}
 
 .about-copy h2 {
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
-  font-size: 34px;
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-size: 36px;
   font-weight: 500;
 
-  color: var(--wedding-blue);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+
+  color: var(--wedding-blue-dark);
 }
 
-.about-copy p {
-  margin: 0 0 20px;
+.about-story[lang='zh-Hans'] h2 {
+  font-family: var(--font-chinese);
+  font-size: 27px;
+  font-weight: 500;
 
-  font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-  line-height: 1.9;
-  font-weight: 400;
-
-  color: #45413d;
-}
-
-/* Mandarin story */
-
-.about-copy .cn-story {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 15px;
-  line-height: 2;
-  font-weight: 400;
-
-  color: #45413d;
+  line-height: 1.5;
+  letter-spacing: 0;
 }
 
 /* =========================
-   PUNCHLINE
+   STORY BODY TEXT
 ========================= */
 
-.about-punchline {
-  margin-top: 30px !important;
+.about-copy p {
+  margin: 0 0 18px;
 
-  font-family: 'Cormorant Garamond', serif !important;
-  font-size: 22px !important;
-  line-height: 1.55 !important;
-  font-style: italic;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
 
-  color: var(--wedding-blue-dark) !important;
+  line-height: 1.9;
+
+  color: var(--text);
 }
 
-.cn-punchline {
-  font-family: 'Noto Serif SC', serif !important;
-  font-size: 17px !important;
-  line-height: 1.9 !important;
-  font-style: normal;
+.about-story[lang='zh-Hans'] .about-copy p {
+  font-family: var(--font-chinese);
+  font-size: 15px;
 
-  color: var(--wedding-blue-dark) !important;
+  line-height: 2.05;
 }
 
 /* =========================
-   DIVIDER
+   STORY PUNCHLINE
+========================= */
+
+.about-copy .about-punchline {
+  margin: 28px 0 0;
+  padding-left: 18px;
+
+  border-left: 1px solid var(--wedding-yellow);
+
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+  font-style: italic;
+
+  line-height: 1.4;
+
+  color: var(--wedding-blue-dark);
+}
+
+.about-story[lang='zh-Hans'] .about-copy .cn-punchline {
+  font-family: var(--font-chinese);
+  font-size: 17px;
+  font-style: normal;
+
+  line-height: 1.9;
+}
+
+/* =========================
+   SECTION DIVIDER
 ========================= */
 
 .about-divider {
   display: flex;
   align-items: center;
-  gap: 15px;
 
-  margin: 80px 0 70px;
+  gap: 18px;
+
+  margin: 75px 0;
 }
 
 .about-divider::before,
@@ -230,231 +190,62 @@
   flex: 1;
   height: 1px;
 
-  background: #eee;
+  background: var(--line-warm);
 }
 
 .about-divider span {
-  color: #d5aa00;
-  font-size: 14px;
+  color: var(--wedding-gold);
+
+  font-size: 13px;
+  line-height: 1;
 }
 
 /* =========================
-   FUN Q&A
+   SECONDARY SECTION HEADERS
 ========================= */
-
-.about-fun {
-  text-align: center;
-}
-
-.about-qa {
-  margin-top: 35px;
-
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-}
-
-.qa-item {
-  padding: 28px 26px;
-
-  border: 1px solid #ece5d8;
-  background: rgba(255, 255, 255, 0.45);
-
-  text-align: left;
-}
-
-.qa-item h3 {
-  margin: 0 0 12px;
-
-  font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
-  font-size: 21px;
-  line-height: 1.5;
-  font-weight: 500;
-
-  color: var(--wedding-blue);
-}
-
-.qa-item p {
-  margin: 0;
-
-  font-family: 'Noto Serif SC', 'Montserrat', sans-serif;
-  font-size: 15px;
-  line-height: 1.85;
-  font-weight: 400;
-
-  color: #45413d;
-}
-
-.qa-en {
-  display: block;
-  margin-top: 8px;
-
-  font-family: 'Montserrat', sans-serif;
-  /* font-size: em; */
-  line-height: 1.6;
-  font-weight: 400;
-
-  color: #5f5a54;
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 767px) {
-  .about-page {
-    padding: 60px 28px 0px;
-  }
-
-  .about-header {
-    margin-bottom: 45px;
-  }
-
-  .about-header h1 {
-    font-size: 42px;
-  }
-
-  .about-title-cn {
-    font-size: 18px;
-  }
-
-  .about-header > p:last-child {
-    font-size: 20px;
-  }
-
-  .about-story,
-  .about-story-reverse {
-    display: flex;
-    flex-direction: column;
-
-    gap: 40px;
-  }
-
-  .about-photo-wrapper {
-    width: 88%;
-    max-width: 380px;
-  }
-
-  .about-copy {
-    text-align: left;
-  }
-
-  .about-copy h2 {
-    font-size: 29px;
-  }
-
-  .about-copy p {
-    font-size: 15px;
-    line-height: 1.85;
-  }
-
-  .about-copy .cn-story {
-    font-size: 15px;
-    line-height: 1.95;
-  }
-
-  .about-punchline {
-    font-size: 20px !important;
-  }
-
-  .cn-punchline {
-    font-size: 17px !important;
-  }
-
-  .about-divider {
-    margin: 65px 0 55px;
-  }
-
-  .about-qa {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .qa-item {
-    padding: 24px 20px;
-  }
-
-  .qa-item h3 {
-    font-size: 20px;
-  }
-
-  .qa-item p {
-    font-size: 15px;
-  }
-}
-.site-credit {
-  margin-top: 80px;
-  padding: 30px 20px 120px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-
-  text-align: center;
-
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  line-height: 1.6;
-  font-weight: 400;
-  letter-spacing: 1px;
-
-  color: #8a857e;
-}
-
-.site-credit span:last-child {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 15px;
-  letter-spacing: 0.5px;
-
-  color: var(--wedding-blue);
-}
-
-@media (max-width: 767px) {
-  .site-credit {
-    padding-bottom: 100px;
-  }
-}
-
-/* =========================
-   PHOTO GALLERY HEADING
-========================= */
-
-.about-gallery {
-  width: 100%;
-}
 
 .gallery-heading {
   margin-bottom: 35px;
+
   text-align: center;
 }
 
 .gallery-heading h2 {
-  margin: 8px 0 0;
+  margin: 0;
 
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 44px;
-  line-height: 1.15;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 48px);
   font-weight: 500;
+
+  line-height: 1.15;
 
   color: var(--wedding-blue-dark);
 }
 
 .gallery-title-cn {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 
-  font-family: 'Noto Serif SC', serif;
-  font-size: 17px;
+  font-family: var(--font-chinese);
+  font-size: 16px;
+  font-weight: 400;
+
   line-height: 1.5;
-  font-weight: 500;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 
-  color: var(--wedding-blue);
+  color: var(--wedding-blue-dark);
 }
 
 /* =========================
-   CAROUSEL
+   PHOTO GALLERY
 ========================= */
+
+.about-gallery {
+  width: 100%;
+
+  max-width: 900px;
+
+  margin: 0 auto;
+}
 
 .photo-carousel {
   position: relative;
@@ -465,19 +256,23 @@
   width: 100%;
   overflow: hidden;
 
-  border-radius: 3px;
-  background-color: #f2eee5;
+  background: transparent;
 }
 
 .carousel-track {
+  position: relative;
+
   display: flex;
 
   overflow-x: auto;
+
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
 
   scrollbar-width: none;
+
   overscroll-behavior-x: contain;
+
   -webkit-overflow-scrolling: touch;
 }
 
@@ -485,67 +280,58 @@
   display: none;
 }
 
-/* One full-width photograph at a time */
-
 .carousel-slide {
   position: relative;
 
   flex: 0 0 100%;
   width: 100%;
+  min-width: 0;
+
   margin: 0;
 
   scroll-snap-align: start;
   scroll-snap-stop: always;
+
   cursor: pointer;
 }
 
 .carousel-slide img {
   display: block;
+
   width: 100%;
-  height: clamp(440px, 62vw, 600px);
+  height: auto;
+
+  aspect-ratio: 16 / 9;
 
   object-fit: cover;
   object-position: center;
 
-  background-color: #f2eee5;
+  background: #f2eee5;
+}
+
+/* Preserve the full portrait photographs */
+
+.portrait-slide img {
+  object-fit: contain;
 }
 
 /* =========================
-   PHOTO CAPTION
+   PHOTO CAPTIONS
 ========================= */
 
 .carousel-slide figcaption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
+  padding: 16px 12px 4px;
 
-  padding: 45px 24px 20px;
+  text-align: center;
 
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-
-  background: linear-gradient(
-    to top,
-    rgba(12, 29, 60, 0.72),
-    rgba(12, 29, 60, 0)
-  );
-
-  font-family: 'Cormorant Garamond', serif;
+  font-family: var(--font-display);
   font-size: 21px;
+  font-weight: 400;
   font-style: italic;
 
-  color: #ffffff;
-}
+  line-height: 1.4;
 
-.caption-cn {
-  font-family: 'Noto Serif SC', serif;
-  font-size: 14px;
-  line-height: 1.6;
-  font-style: normal;
-  text-align: right;
+  color: var(--text-light);
 }
 
 /* =========================
@@ -554,49 +340,50 @@
 
 .carousel-controls {
   min-height: 44px;
-  margin-top: 24px;
+
+  margin-top: 18px;
 
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 22px;
 }
 
 .carousel-button {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
+
   padding: 0;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  border: 1px solid #dcd3c3;
+  border: 1px solid var(--line-warm);
   border-radius: 50%;
 
-  background-color: transparent;
+  background: transparent;
 
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 1;
 
-  color: var(--wedding-blue);
+  color: var(--wedding-blue-dark);
 
   cursor: pointer;
 
   transition:
     background-color 0.2s ease,
-    border-color 0.2s ease,
     color 0.2s ease,
-    transform 0.2s ease,
-    opacity 0.2s ease;
+    border-color 0.2s ease;
 }
 
 .carousel-button:hover:not(:disabled) {
-  border-color: var(--wedding-blue);
-  background-color: var(--wedding-blue);
-  color: #ffffff;
+  border-color: var(--wedding-blue-dark);
 
-  transform: translateY(-1px);
+  background: var(--wedding-blue-dark);
+  color: #fffcf5;
 }
 
 .carousel-button:disabled {
@@ -606,7 +393,7 @@
 
 .carousel-button:focus-visible,
 .carousel-dot:focus-visible {
-  outline: 2px solid var(--wedding-yellow);
+  outline: 2px solid var(--wedding-blue);
   outline-offset: 3px;
 }
 
@@ -618,18 +405,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 8px;
 }
 
 .carousel-dot {
   width: 7px;
   height: 7px;
+
   padding: 0;
 
   border: 0;
   border-radius: 50%;
 
-  background-color: #d3ccc1;
+  background: #d3ccc1;
 
   cursor: pointer;
 
@@ -640,67 +429,257 @@
 }
 
 .carousel-dot.is-active {
-  width: 22px;
-  border-radius: 10px;
+  width: 20px;
 
-  background-color: var(--wedding-yellow);
+  border-radius: 8px;
+
+  background: var(--wedding-yellow);
 }
 
 /* =========================
-   MOBILE CAROUSEL
+   FUN Q&A
+========================= */
+
+.about-fun {
+  max-width: 920px;
+
+  margin: 0 auto;
+}
+
+.about-qa {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 56px;
+}
+
+.qa-item {
+  padding: 22px 0 0;
+
+  border-top: 1px solid var(--line-warm);
+
+  text-align: left;
+}
+
+.qa-item h3 {
+  margin: 0 0 18px;
+
+  font-family: var(--font-chinese);
+  font-size: 20px;
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  color: var(--wedding-blue-dark);
+}
+
+.qa-item h3 .qa-en {
+  display: block;
+
+  margin-top: 10px;
+
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  color: var(--wedding-blue-dark);
+}
+
+.qa-item p {
+  margin: 0;
+
+  font-family: var(--font-chinese);
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.9;
+
+  color: var(--text);
+}
+
+.qa-item p.qa-en {
+  margin-top: 14px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+
+  line-height: 1.9;
+
+  color: var(--text-light);
+}
+
+/* =========================
+   WEBSITE DESIGNER CREDIT
+========================= */
+
+.site-credit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  margin-top: 65px;
+  padding: 30px 20px 55px;
+
+  text-align: center;
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 400;
+
+  line-height: 1.6;
+  letter-spacing: 1px;
+
+  color: var(--text-light);
+}
+
+.site-credit span:last-child {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-style: italic;
+
+  letter-spacing: 0;
+
+  color: var(--wedding-blue-dark);
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+  .about-page {
+    padding-right: 34px;
+    padding-left: 34px;
+  }
+
+  .about-story-grid {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .about-story {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+/* =========================
+   MOBILE
 ========================= */
 
 @media (max-width: 767px) {
-  .gallery-heading {
-    margin-bottom: 28px;
+  .about-page {
+    max-width: 560px;
+
+    padding: 50px 28px 0;
   }
 
-  .gallery-heading h2 {
+  .about-story-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 60px;
+  }
+
+  .about-story {
+    gap: 28px;
+  }
+
+  .about-photo-wrapper {
+    width: 94%;
+
+    margin: 0 auto;
+  }
+
+  .about-copy h2 {
+    margin-bottom: 20px;
+
     font-size: 34px;
   }
 
-  .gallery-title-cn {
-    font-size: 16px;
+  .about-story[lang='zh-Hans'] h2 {
+    font-size: 25px;
   }
 
-  .carousel-slide img {
-    height: auto;
-    aspect-ratio: 4 / 5;
+  .about-copy p {
+    font-size: 15px;
 
-    object-fit: cover;
+    line-height: 1.85;
+  }
+
+  .about-copy .about-punchline {
+    font-size: 22px;
+  }
+
+  .about-divider {
+    margin: 55px 0;
+  }
+
+  .gallery-heading {
+    margin-bottom: 25px;
+  }
+
+  .gallery-heading h2 {
+    font-size: 36px;
+  }
+
+  .gallery-title-cn {
+    font-size: 15px;
+  }
+
+  /* Mobile gallery */
+
+  .carousel-slide img {
+    aspect-ratio: 4 / 5;
   }
 
   .carousel-slide figcaption {
-    padding: 55px 17px 16px;
-
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    padding: 12px 8px 4px;
 
     font-size: 19px;
   }
 
-  .caption-cn {
-    font-size: 13px;
-    text-align: left;
-  }
-
   .carousel-controls {
-    margin-top: 20px;
-    gap: 16px;
-  }
+    margin-top: 14px;
 
-  .carousel-button {
-    width: 40px;
-    height: 40px;
+    gap: 16px;
   }
 
   .carousel-dots {
     gap: 7px;
   }
+
+  /* Mobile Q&A */
+
+  .about-qa {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 32px;
+  }
+
+  .qa-item h3 {
+    font-size: 19px;
+  }
+
+  .qa-item h3 .qa-en {
+    font-size: 23px;
+  }
+
+  /* Prevent the navigation from covering your credit */
+
+  .site-credit {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
 }
 
-/* Prevent animation for visitors who disable motion */
+/* =========================
+   REDUCED MOTION
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   .carousel-track {
