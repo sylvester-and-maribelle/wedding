@@ -1,179 +1,292 @@
 <div class="schedule-page">
+  <!-- =========================
+       PAGE HEADER
+  ========================== -->
+
   <header class="schedule-header">
     <p class="eyebrow">OUR WEDDING WEEKEND</p>
+
     <h1 class="page-title">Schedule</h1>
-    <p class="page-title-cn">婚礼日程</p>
+
+    <p class="page-title-cn" lang="zh-Hans">婚礼日程</p>
+
     <p class="tagline">We can't wait to celebrate with you.</p>
+
     <button class="hero-rsvp" data-page="rsvp">
       RSVP · 敬请回复
       <span>→</span>
     </button>
   </header>
 
-  <!-- JULY 16 -->
-  <section class="schedule-day">
-    <div class="date">
-      <span class="month">JUL</span>
+  <!-- =========================
+       FRIDAY, JULY 16
+  ========================== -->
+
+  <section class="schedule-day" aria-labelledby="july-16">
+    <h2 class="date" id="july-16">
+      <span class="month">JULY</span>
       <span class="day">16</span>
       <span class="year">2027</span>
-    </div>
 
-    <div class="timeline">
-      <!-- Church -->
-      <div class="timeline-event">
-        <div class="timeline-marker"></div>
-        <div class="event-content">
-          <p class="event-time">10:00 AM</p>
-          <h2>Church Blessing Ceremony<br />教堂婚姻祝福礼</h2>
-          <p>
-            Join us as we give thanks for our marriage and receive God’s
-            blessing surrounded by our family and friends.<br />
-            邀请您与亲友一同见证我们的婚姻，在感恩中领受上帝的祝福。
-          </p>
+      <span class="weekday"> Friday · 星期五 </span>
+    </h2>
+
+    <div class="day-content">
+      <div class="timeline">
+        <!-- Church blessing -->
+
+        <div class="timeline-event">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="event-content">
+            <p class="event-time">10:00 AM</p>
+
+            <h3>Church Blessing Ceremony</h3>
+
+            <p class="event-title-cn" lang="zh-Hans">教堂婚姻祝福礼</p>
+
+            <p class="event-description">
+              Join us as we give thanks for our marriage and receive God's
+              blessing, surrounded by family and friends.
+            </p>
+
+            <p class="event-description event-description-cn" lang="zh-Hans">
+              诚邀您一同见证我们的婚姻，在感恩中领受上帝的祝福。
+            </p>
+          </div>
+        </div>
+
+        <!-- Lunch -->
+
+        <div class="timeline-event">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="event-content">
+            <p class="event-time">Following the ceremony · 仪式结束后</p>
+
+            <h3>Lunch Buffet</h3>
+
+            <p class="event-title-cn" lang="zh-Hans">自助午餐</p>
+
+            <p class="event-description">
+              Please join us for lunch after the ceremony.
+            </p>
+
+            <p class="event-description event-description-cn" lang="zh-Hans">
+              诚邀您留下与我们一同享用午餐。
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Lunch -->
-      <div class="timeline-event">
-        <div class="timeline-marker"></div>
-        <div class="event-content">
-          <p class="event-time">Following the Ceremony 仪式结束后</p>
-          <h2>Lunch Buffet 自助午餐</h2>
-          <p>
-            Please join us for lunch following the blessing ceremony.<br />
-            诚邀您留下与我们一同享用午餐。
-          </p>
+      <!-- Venue and attire -->
 
-          <div class="event-details">
-            <div>
-              <span class="detail-label">ATTIRE 着装指南</span>
-              <span>Smart Casual 时尚休闲着装</span>
-            </div>
-            <div>
-              <span class="detail-label">VENUE 地点</span>
-              <span>BCCM Penampang</span>
-            </div>
-            <div class="event-map">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.359167496499!2d116.08255077498816!3d5.945141594039346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x323b6856f1c4da99%3A0x132b1531423489e5!2sBCCM%20Penampang!5e0!3m2!1sen!2sca!4v1786603177688!5m2!1sen!2sca"
-                width="100%"
-                height="100%"
-                style="border: 0"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                title="Map to BCCM Penampang"
-                >Loading map...</iframe
-              >
-            </div>
-          </div>
+      <dl class="event-details">
+        <div class="detail-item">
+          <dt class="detail-label">VENUE · 地点</dt>
+
+          <dd>
+            BCCM Penampang
+            <span class="detail-cn">巴色会兵南邦堂</span>
+          </dd>
         </div>
+
+        <div class="detail-item">
+          <dt class="detail-label">ATTIRE · 着装</dt>
+
+          <dd>
+            Smart Casual
+            <span class="detail-cn">得体休闲着装</span>
+          </dd>
+        </div>
+      </dl>
+
+      <!-- Church map -->
+
+      <div class="event-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.359167496499!2d116.08255077498816!3d5.945141594039346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x323b6856f1c4da99%3A0x132b1531423489e5!2sBCCM%20Penampang!5e0!3m2!1sen!2sca!4v1786603177688!5m2!1sen!2sca"
+          width="100%"
+          height="240"
+          style="border: 0"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Map to BCCM Penampang"
+        ></iframe>
       </div>
     </div>
   </section>
 
-  <!-- DIVIDER -->
-  <div class="day-divider"><span>✦</span></div>
+  <!-- =========================
+       DIVIDER
+  ========================== -->
 
-  <!-- JULY 17 -->
-  <section class="schedule-day">
-    <div class="date">
-      <span class="month">JUL</span>
+  <div class="day-divider" aria-hidden="true">
+    <span>✦</span>
+  </div>
+
+  <!-- =========================
+       SATURDAY, JULY 17
+  ========================== -->
+
+  <section class="schedule-day" aria-labelledby="july-17">
+    <h2 class="date" id="july-17">
+      <span class="month">JULY</span>
       <span class="day">17</span>
       <span class="year">2027</span>
-    </div>
 
-    <div class="timeline">
-      <!-- Cocktails -->
-      <div class="timeline-event">
-        <div class="timeline-marker"></div>
-        <div class="event-content">
-          <p class="event-time">5:30 PM</p>
-          <h2>
-            Guest Arrival &amp; Cocktails<br />
-            宾客入席 &amp; 鸡尾酒会
-          </h2>
-          <p>
-            Enjoy a drink, mingle, take in the sea view, and catch the sunset if
-            weather permits.<br />
-            来杯饮料，与亲友轻松相聚，欣赏海景；若天气晴好，还能一起欣赏美丽的日落。
-          </p>
+      <span class="weekday"> Saturday · 星期六 </span>
+    </h2>
+
+    <div class="day-content">
+      <div class="timeline">
+        <!-- Cocktails -->
+
+        <div class="timeline-event">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="event-content">
+            <p class="event-time">5:30 PM</p>
+
+            <h3>Guest Arrival &amp; Cocktails</h3>
+
+            <p class="event-title-cn" lang="zh-Hans">宾客抵达 · 鸡尾酒会</p>
+
+            <p class="event-description">
+              Enjoy a drink, catch up with friends and take in the sea view —
+              and the sunset, if weather permits.
+            </p>
+
+            <p class="event-description event-description-cn" lang="zh-Hans">
+              小酌一杯，与亲友轻松相聚，欣赏海景；
+              若天气晴好，还能一起欣赏美丽的日落。
+            </p>
+          </div>
+        </div>
+
+        <!-- Wedding dinner -->
+
+        <div class="timeline-event">
+          <div class="timeline-marker" aria-hidden="true"></div>
+
+          <div class="event-content">
+            <p class="event-time">6:30 PM</p>
+
+            <h3>Wedding Dinner</h3>
+
+            <p class="event-title-cn" lang="zh-Hans">婚宴</p>
+
+            <p class="event-description">
+              An evening of good food, music, laughter and celebration.
+            </p>
+
+            <p class="event-description event-description-cn" lang="zh-Hans">
+              与我们一同享用晚宴，在音乐与欢笑中共庆喜悦。
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Dinner -->
-      <div class="timeline-event">
-        <div class="timeline-marker"></div>
-        <div class="event-content">
-          <p class="event-time">6:30 PM</p>
-          <h2>Wedding Dinner 婚宴</h2>
-          <p>
-            Join us for dinner, music, laughter, and celebration.<br />
-            与我们一同享用晚宴，在音乐与欢笑中，共庆这份喜悦。
-          </p>
+      <!-- Venue, attire and parking -->
 
-          <div class="event-details">
-            <div>
-              <span class="detail-label">ATTIRE 着装指南</span>
-              <span>Formal/Cocktail Attire</span>
-              <span>正式 / 鸡尾酒会着装</span>
-            </div>
-            <div>
-              <span class="detail-label">VENUE 地点</span>
-              <span>Kota Kinabalu Marriott Hotel<br />7th Floor</span>
-            </div>
-            <div>
-              <span class="detail-label">PARKING 停车指南</span>
-              <span>Oceanus Mall<br />Level 6</span>
-              <span>
-                <a
-                  class="faq-link"
-                  href="https://drive.google.com/file/d/14zIUw6UEIjk9lyWIMgbago1u6u3d-OsT/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Parking details PDF link
-                </a></span
-              >
-            </div>
-            <div class="event-map">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.1359015729945!2d116.06569147510474!3d5.976016794008847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x323b6bd856ea62cd%3A0x8292df2b340dabd6!2sKota%20Kinabalu%20Marriott%20Hotel!5e0!3m2!1sen!2sca!4v1786603509566!5m2!1sen!2sca"
-                width="100%"
-                height="100%"
-                style="border: 0"
-                allowfullscreen
-                loading="lazy"
-                referrerpolicy="strict-origin-when-cross-origin"
-                title="Map to Kota Kinabalu Marriott"
-                >Loading map...</iframe
-              >
-            </div>
-          </div>
+      <dl class="event-details dinner-details">
+        <div class="detail-item">
+          <dt class="detail-label">VENUE · 地点</dt>
+
+          <dd>
+            Kota Kinabalu Marriott Hotel
+            <span class="detail-cn">7th Floor · 7楼</span>
+          </dd>
         </div>
+
+        <div class="detail-item">
+          <dt class="detail-label">ATTIRE · 着装</dt>
+
+          <dd>
+            Formal / Cocktail Attire
+            <span class="detail-cn"> 正式 / 鸡尾酒会着装 </span>
+          </dd>
+        </div>
+
+        <div class="detail-item">
+          <dt class="detail-label">PARKING · 停车</dt>
+
+          <dd>
+            Oceanus Mall
+
+            <span class="detail-cn"> Level 6 · 6楼 </span>
+
+            <a
+              class="schedule-link"
+              href="https://drive.google.com/file/d/14zIUw6UEIjk9lyWIMgbago1u6u3d-OsT/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Parking guide · 停车指南 ↗
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      <!-- Hotel map -->
+
+      <div class="event-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3968.1359015729945!2d116.06569147510474!3d5.976016794008847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x323b6bd856ea62cd%3A0x8292df2b340dabd6!2sKota%20Kinabalu%20Marriott%20Hotel!5e0!3m2!1sen!2sca!4v1786603509566!5m2!1sen!2sca"
+          width="100%"
+          height="240"
+          style="border: 0"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          title="Map to Kota Kinabalu Marriott Hotel"
+        ></iframe>
       </div>
     </div>
   </section>
 
-  <!-- ATTIRE GUIDE -->
-  <section class="attire-section">
-    <div class="attire-container">
-      <img
-        class="attire-image"
-        src="assets/attire5.png"
-        alt="Wedding attire inspiration"
-      />
-      <div class="attire-text">
-        <p class="attire-type">Formal <span>/</span> Cocktail Attire</p>
-        <p class="attire-type">正式 / 鸡尾酒会着装</p>
-        <p class="attire-description">
-          Dress to celebrate with us!<br />
-          We invite you to dress in shades of blue and yellow.<br />
-          Kindly refrain from wearing white.<br />
-          盛装赴约，与我们一同庆祝！<br />
-          诚邀您穿着蓝色或黄色系服装赴宴，烦请避免白色服装。
-        </p>
-      </div>
+  <div class="day-divider" aria-hidden="true">
+    <span>✦</span>
+  </div>
+
+  <!-- =========================
+       WEDDING DINNER DRESS CODE
+  ========================== -->
+
+  <section class="attire-section" aria-labelledby="attire-title">
+    <header class="attire-heading">
+      <p class="attire-eyebrow">SATURDAY · 17 JULY</p>
+
+      <h2 id="attire-title">Dress Code</h2>
+
+      <p class="attire-title-cn" lang="zh-Hans">婚宴着装指南</p>
+    </header>
+
+    <div class="attire-text">
+      <p class="attire-type">Formal / Cocktail Attire</p>
+
+      <p class="attire-type-cn" lang="zh-Hans">正式 / 鸡尾酒会着装</p>
+
+      <p class="attire-description">
+        We would love to see shades of blue and yellow, whether through your
+        outfit or accessories. Kindly avoid predominantly white outfits.
+      </p>
+
+      <p class="attire-description" lang="zh-Hans">
+        诚邀您以蓝色或黄色系服装及配饰赴宴， 与我们一同盛装庆祝。
+        烦请避免以白色为主的穿搭。
+      </p>
     </div>
+
+    <img
+      class="attire-image"
+      src="assets/attire5.png"
+      alt="Formal and cocktail wedding attire inspiration in shades of blue and yellow"
+      width="1536"
+      height="1024"
+      loading="lazy"
+      decoding="async"
+    />
   </section>
 </div>
