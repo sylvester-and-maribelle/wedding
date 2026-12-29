@@ -1,176 +1,60 @@
 /* =========================
-   FAQ
+   FAQ PAGE
 ========================= */
 
 .faq-page {
-  max-width: 760px;
+  width: 100%;
+  max-width: 820px;
 
   margin: 0 auto;
-  padding: 70px 28px 150px;
+  padding: 50px 48px 100px;
 
-  background-color: #fffcf5;
-
-  background-image:
-    radial-gradient(
-      420px 420px at 105% 5%,
-      rgba(35, 85, 180, 0.07),
-      transparent 100%
-    ),
-    radial-gradient(
-      360px 420px at -5% 38%,
-      rgba(230, 175, 0, 0.04),
-      transparent 100%
-    ),
-    radial-gradient(
-      380px 450px at 105% 72%,
-      rgba(210, 145, 110, 0.03),
-      transparent 100%
-    );
-
-  background-repeat: no-repeat;
+  background: var(--background);
 }
 
 /* =========================
-   HEADER
+   FAQ HEADER
 ========================= */
 
-.faq-header {
-  text-align: center;
-
-  margin-bottom: 60px;
+.faq-page .faq-header {
+  margin-bottom: 30px;
 }
 
-.faq-eyebrow {
-  margin: 0 0 10px;
+/* =========================
+   RSVP DEADLINE
+========================= */
 
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-
-  letter-spacing: 5px;
-
-  color: var(--wedding-yellow);
+.faq-deadline {
+  margin-top: 26px;
 }
 
-.faq-header .page-title {
-  margin: 0;
+.faq-deadline p {
+  margin: 0 0 6px;
 
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 60px;
-  line-height: 1;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
 
+  line-height: 1.8;
+
+  color: var(--text);
+}
+
+.faq-deadline p[lang='zh-Hans'] {
+  font-family: var(--font-chinese);
+  font-size: 14px;
+
+  color: var(--text-light);
+}
+
+.faq-deadline strong {
   font-weight: 600;
 
   color: var(--wedding-blue-dark);
 }
 
-/* Chinese page title */
-
-.page-title-cn {
-  margin: 8px 0 0;
-
-  font-family: 'Noto Serif SC', serif;
-  font-size: 18px;
-  line-height: 1.4;
-  font-weight: 500;
-
-  letter-spacing: 4px;
-
-  color: var(--wedding-blue);
-}
-
-.faq-header > p:last-of-type {
-  max-width: 540px;
-
-  margin: 18px auto 0;
-
-  font-family: 'Noto Serif SC', 'Cormorant Garamond', serif;
-  font-size: 18px;
-  line-height: 1.7;
-
-  font-style: normal;
-  font-weight: 400;
-
-  color: #5f5a54;
-}
-
-/* =========================
-   LANGUAGE NAVIGATION
-========================= */
-
-.faq-language-nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 12px;
-
-  margin-top: 28px;
-}
-
-.faq-language-nav a {
-  min-width: 105px;
-
-  padding: 10px 16px;
-
-  box-sizing: border-box;
-
-  border: 1px solid #e4dccd;
-  border-radius: 2px;
-
-  background: rgba(255, 255, 255, 0.55);
-
-  font-family: 'Montserrat', 'Noto Serif SC', sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 500;
-
-  text-align: center;
-  text-decoration: none;
-
-  color: var(--wedding-blue);
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.faq-language-nav a:hover {
-  border-color: var(--wedding-yellow);
-
-  background: #fffdf7;
-
-  transform: translateY(-1px);
-}
-
-/* =========================
-   LANGUAGE SECTIONS
-========================= */
-
-.faq-language-section {
-  scroll-margin-top: 100px;
-}
-
-.faq-section-heading {
-  margin-bottom: 28px;
-
-  text-align: center;
-}
-
-.faq-section-heading .faq-eyebrow {
-  margin-bottom: 6px;
-}
-
-.faq-section-heading h2 {
-  margin: 0;
-
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
-  font-size: 32px;
-  line-height: 1.2;
-  font-weight: 500;
-
-  color: var(--wedding-blue);
+.faq-deadline .faq-link {
+  margin-top: 12px;
 }
 
 /* =========================
@@ -178,10 +62,9 @@
 ========================= */
 
 .faq-list {
-  display: flex;
-  flex-direction: column;
+  width: 100%;
 
-  gap: 12px;
+  border-top: 1px solid var(--line-warm);
 }
 
 /* =========================
@@ -189,38 +72,65 @@
 ========================= */
 
 .faq-item {
-  overflow: hidden;
+  border-bottom: 1px solid var(--line-warm);
 
-  border: 1px solid #e8e1d4;
-  border-radius: 4px;
-
-  background: rgba(255, 255, 255, 0.45);
+  background: transparent;
 }
+
+/* =========================
+   QUESTION
+========================= */
 
 .faq-item summary {
   position: relative;
 
-  padding: 20px 55px 20px 22px;
+  display: block;
 
-  cursor: pointer;
+  padding: 18px 46px 18px 0;
 
   list-style: none;
 
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
-  font-size: 22px;
-  line-height: 1.35;
+  cursor: pointer;
 
-  font-weight: 500;
-
-  color: var(--wedding-blue-dark);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .faq-item summary::-webkit-details-marker {
   display: none;
 }
 
+.faq-item summary::marker {
+  content: '';
+}
+
+.faq-question {
+  display: block;
+
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+
+  line-height: 1.25;
+
+  color: var(--wedding-blue-dark);
+}
+
+.faq-question-cn {
+  display: block;
+
+  margin-top: 7px;
+
+  font-family: var(--font-chinese);
+  font-size: 14px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: var(--text-light);
+}
+
 /* =========================
-   PLUS / MINUS
+   PLUS / MINUS INDICATOR
 ========================= */
 
 .faq-item summary::after {
@@ -228,26 +138,27 @@
 
   position: absolute;
 
-  right: 22px;
   top: 50%;
+  right: 8px;
 
   transform: translateY(-50%);
 
-  font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
+  font-family: var(--font-display);
+  font-size: 28px;
   font-weight: 400;
 
-  color: var(--wedding-yellow);
+  line-height: 1;
 
-  transition: transform 0.2s ease;
+  color: var(--wedding-gold);
 }
 
 .faq-item[open] summary::after {
   content: '−';
 }
 
-.faq-item[open] summary {
-  color: var(--wedding-blue);
+.faq-item summary:focus-visible {
+  outline: 2px solid var(--wedding-blue);
+  outline-offset: 3px;
 }
 
 /* =========================
@@ -255,46 +166,67 @@
 ========================= */
 
 .faq-answer {
-  padding: 0 22px 22px;
+  max-width: 660px;
+
+  padding: 0 28px 25px 0;
 }
 
 .faq-answer p {
-  margin: 0;
+  margin: 0 0 12px;
 
-  font-family: 'Montserrat', 'Noto Serif SC', sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.85;
   font-weight: 400;
 
-  color: #45413d;
+  line-height: 1.85;
+
+  color: var(--text);
+}
+
+.faq-answer p[lang='zh-Hans'] {
+  font-family: var(--font-chinese);
+
+  line-height: 2;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
 }
 
 .faq-answer strong {
   font-weight: 600;
 
-  color: #3f3b37;
+  color: var(--wedding-blue-dark);
 }
 
 /* =========================
-   LINK
+   LINKS & NAVIGATION BUTTONS
 ========================= */
 
 .faq-link {
   display: inline-block;
 
-  margin-top: 14px;
+  margin-top: 6px;
+  padding: 0 0 3px;
 
-  font-family: 'Montserrat', 'Noto Serif SC', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
+  background: transparent;
 
-  letter-spacing: 0.3px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
 
-  color: var(--wedding-blue);
+  border-radius: 0;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.6;
+
+  color: var(--wedding-blue-dark);
 
   text-decoration: none;
 
-  border-bottom: 1px solid rgba(29, 63, 163, 0.3);
+  cursor: pointer;
 
   transition:
     color 0.2s ease,
@@ -302,67 +234,57 @@
 }
 
 .faq-link:hover {
-  color: var(--wedding-yellow-darker);
+  color: var(--wedding-gold);
 
-  border-color: var(--wedding-yellow-darker);
+  border-color: var(--wedding-gold);
+}
+
+.faq-link:focus-visible {
+  outline: 2px solid var(--wedding-blue);
+  outline-offset: 4px;
 }
 
 /* =========================
-   SECTION DIVIDER
-========================= */
-
-.faq-section-divider {
-  display: flex;
-  align-items: center;
-
-  gap: 15px;
-
-  margin: 75px 0;
-}
-
-.faq-section-divider::before,
-.faq-section-divider::after {
-  content: '';
-
-  flex: 1;
-  height: 1px;
-
-  background: #eee;
-}
-
-.faq-section-divider span {
-  flex-shrink: 0;
-
-  color: #d5aa00;
-  font-size: 14px;
-  line-height: 1;
-}
-
-/* =========================
-   CONTACT
+   CONTACT SECTION
 ========================= */
 
 .faq-contact {
-  display: flex;
+  max-width: 540px;
 
-  gap: 12px;
+  margin: 60px auto 0;
 
-  margin-top: 18px;
+  text-align: center;
 }
 
-.faq-contact span {
-  padding: 7px 13px;
+.faq-contact h2 {
+  margin: 0 0 12px;
 
-  border: 1px solid #e7ddc9;
-  border-radius: 2px;
-
-  font-family: 'Montserrat', 'Noto Serif SC', sans-serif;
-  font-size: 11px;
+  font-family: var(--font-display);
+  font-size: 30px;
   font-weight: 500;
+  font-style: italic;
 
-  letter-spacing: 1px;
+  line-height: 1.3;
 
-  color: var(--wedding-blue);
+  color: var(--wedding-blue-dark);
+}
+
+.faq-contact p {
+  margin: 0 0 8px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+
+  line-height: 1.85;
+
+  color: var(--text-light);
+}
+
+.faq-contact p[lang='zh-Hans'] {
+  font-family: var(--font-chinese);
+  font-size: 14px;
+
+  line-height: 1.95;
 }
 
 /* =========================
@@ -371,105 +293,66 @@
 
 @media (max-width: 767px) {
   .faq-page {
-    padding: 55px 20px 130px;
+    max-width: 560px;
+
+    padding: 50px 26px calc(110px + env(safe-area-inset-bottom, 0px));
   }
 
-  .faq-header {
-    margin-bottom: 45px;
+  .faq-page .faq-header {
+    margin-bottom: 30px;
   }
 
-  .faq-header .page-title {
-    font-size: 42px;
+  .faq-deadline {
+    margin-top: 22px;
   }
 
-  .page-title-cn {
-    font-size: 17px;
-    letter-spacing: 3px;
+  .faq-deadline p {
+    font-size: 14px;
   }
-
-  .faq-header > p:last-of-type {
-    font-size: 16px;
-    line-height: 1.75;
-  }
-
-  /* LANGUAGE NAV */
-
-  .faq-language-nav {
-    margin-top: 24px;
-
-    gap: 10px;
-  }
-
-  .faq-language-nav a {
-    min-width: 100px;
-
-    padding: 10px 14px;
-
-    font-size: 12px;
-  }
-
-  /* SECTION TITLE */
-
-  .faq-section-heading {
-    margin-bottom: 24px;
-  }
-
-  .faq-section-heading h2 {
-    font-size: 28px;
-  }
-
-  /* FAQ LIST */
-
-  .faq-list {
-    gap: 10px;
-  }
-
-  /* FAQ ITEM */
 
   .faq-item summary {
-    padding: 18px 48px 18px 18px;
+    padding: 19px 35px 19px 0;
+  }
 
-    font-size: 20px;
-    line-height: 1.4;
+  .faq-question {
+    font-size: 23px;
+  }
+
+  .faq-question-cn {
+    margin-top: 5px;
+
+    font-size: 13px;
   }
 
   .faq-item summary::after {
-    right: 18px;
+    right: 4px;
 
-    font-size: 18px;
+    font-size: 25px;
   }
 
-  /* ANSWER */
-
   .faq-answer {
-    padding: 0 18px 20px;
+    padding: 0 12px 22px 0;
   }
 
   .faq-answer p {
-    font-size: 15px;
-    line-height: 1.85;
+    font-size: 14px;
   }
-
-  .faq-link {
-    font-size: 13px;
-    line-height: 1.6;
-  }
-
-  /* DIVIDER */
-
-  .faq-section-divider {
-    margin: 60px 0;
-  }
-
-  /* CONTACT */
 
   .faq-contact {
-    flex-direction: column;
-
-    gap: 8px;
+    margin-top: 42px;
   }
 
-  .faq-contact span {
-    text-align: center;
+  .faq-contact h2 {
+    font-size: 27px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-link {
+    transition: none;
   }
 }

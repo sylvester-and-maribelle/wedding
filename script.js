@@ -37,8 +37,9 @@ async function loadPage(pageName, navigationType = 'push') {
   const currentLoadId = ++pageLoadId;
 
   try {
-    const response = await fetch(`pages/${pageName}.html`);
-
+    const response = await fetch(`pages/${pageName}.html`, {
+      cache: 'no-store',
+    });
     if (!response.ok) {
       throw new Error(`Failed to load ${pageName}`);
     }

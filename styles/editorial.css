@@ -91,9 +91,13 @@
 
 /* =========================
    CHINESE PAGE SUBTITLE
+
+   Excludes the main Chinese
+   page title to prevent
+   alignment issues.
 ========================= */
 
-.faq-header > p:last-of-type {
+.faq-header > p:last-of-type:not(.page-title-cn) {
   max-width: 540px;
 
   margin: 22px auto 0;
@@ -148,7 +152,7 @@
     font-size: 20px;
   }
 
-  .faq-header > p:last-of-type {
+  .faq-header > p:last-of-type:not(.page-title-cn) {
     margin-top: 18px;
 
     font-size: 15px;
