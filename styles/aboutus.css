@@ -110,6 +110,8 @@
 
   border-top: 2px solid var(--wedding-yellow);
   border-left: 2px solid var(--wedding-yellow);
+
+  pointer-events: none;
 }
 
 .about-photo {
@@ -119,10 +121,20 @@
   display: block;
   width: 100%;
 
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-
   border-radius: 3px;
+  object-fit: cover;
+}
+
+/* First photo — Mandarin story */
+.about-photo-first {
+  aspect-ratio: 1 / 1;
+  object-position: center center;
+}
+
+/* Second photo — English story */
+.about-photo-second {
+  aspect-ratio: 1 / 1;
+  object-position: right center;
 }
 
 /* =========================
