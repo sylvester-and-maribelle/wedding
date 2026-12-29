@@ -1,19 +1,43 @@
+/* =========================
+   GLOBAL DESIGN VARIABLES
+========================= */
+
 :root {
-  --wedding-blue: #0646c8;
+  /* Wedding colours */
+
+  --wedding-blue: #1646a0;
   --wedding-blue-dark: #022e8a;
 
   --wedding-yellow: #f2b705;
   --wedding-yellow-bright: #ffd928;
+  --wedding-yellow-darker: #8c6817;
 
-  --background: #fffdf5;
+  --wedding-gold: #8c6817;
 
-  --text: #3f3f3f;
+  /* Background and text */
+
+  --background: #fffcf5;
+
+  --text: #45413d;
   --text-light: #77736b;
 
-  --line: #cad4ea;
+  /* Decorative lines */
 
-  --wedding-yellow-darker: #f2b705;
+  --line: #cad4ea;
+  --line-warm: #e5ddce;
+
+  /* Typography */
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+
+  --font-body: 'Montserrat', 'Noto Serif SC', sans-serif;
+
+  --font-chinese: 'Noto Serif SC', serif;
 }
+
+/* =========================
+   GLOBAL STYLES
+========================= */
 
 * {
   box-sizing: border-box;
@@ -27,8 +51,10 @@ body {
 
   background: var(--background);
   color: var(--text);
+
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
+
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,144 +62,304 @@ body {
   font-weight: 900;
   color: var(--wedding-blue-dark);
 }
-/* -----------------------
-       BOTTOM NAV
-    ----------------------- */
-/* -----------------------
-   BOTTOM NAV
------------------------ */
+
+/* =========================
+   NAVIGATION
+========================= */
 
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
   width: 100%;
+  background: #fffcf5;
+}
 
-  height: 82px;
+.nav-brand {
+  display: none;
+}
 
+.nav-links {
   display: flex;
-  justify-content: space-around;
   align-items: center;
-
-  background: rgba(255, 252, 245, 0.96);
-  border-top: 1px solid rgba(190, 180, 160, 0.35);
-
-  z-index: 9999;
-
-  pointer-events: auto;
-
-  transform: translateZ(0);
-
-  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .nav-item {
-  flex: 1;
-  height: 100%;
   position: relative;
-
-  border: none;
-  background: transparent;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 
-  gap: 2px;
+  background: transparent;
+  border: none;
 
   cursor: pointer;
 
-  font-family: 'Montserrat', sans-serif;
+  color: #77736b;
 
-  color: #4f4b45;
+  transition: color 0.25s ease;
 
-  transition: 0.2s ease;
-  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.nav-item i {
-  font-size: 20px;
-  margin-bottom: 3px;
+.nav-item.active {
+  color: var(--wedding-blue-dark);
 }
 
 .nav-label-en {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 11px;
-  line-height: 1.1;
-  font-weight: 500;
-
   white-space: nowrap;
 }
 
 .nav-label-cn {
   font-family: 'Noto Serif SC', serif;
-  font-size: 9px;
-  line-height: 1.1;
   font-weight: 400;
 
   white-space: nowrap;
-
-  color: #77716a;
+  color: inherit;
 }
 
-.nav-item.active {
-  color: #1d3fa3;
+.nav-item:focus-visible,
+.nav-brand:focus-visible {
+  outline: 2px solid var(--wedding-blue);
+  outline-offset: 4px;
 }
 
-.nav-item.active .nav-label-cn {
-  color: #1d3fa3;
+/* =========================
+   MOBILE NAVIGATION
+========================= */
+
+@media (max-width: 767px) {
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    height: calc(74px + env(safe-area-inset-bottom, 0px));
+
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+
+    background: rgba(255, 252, 245, 0.97);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-top: 1px solid rgba(173, 151, 112, 0.25);
+
+    z-index: 9999;
+  }
+
+  .nav-links {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-item {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    gap: 3px;
+    padding: 8px 2px;
+  }
+
+  /* Supports both regular and SVG Font Awesome icons */
+
+  .nav-item i,
+  .nav-item svg {
+    font-size: 17px;
+    margin-bottom: 3px;
+  }
+
+  .nav-label-en {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .nav-label-cn {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+
+  /* Active page */
+
+  .nav-item.active {
+    color: var(--wedding-blue-dark);
+  }
+
+  .nav-item.active .nav-label-en {
+    font-weight: 600;
+  }
+
+  .nav-item.active .nav-label-cn {
+    font-weight: 500;
+  }
 }
 
-.nav-item.active::before {
-  content: '';
-
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-
-  height: 3px;
-
-  background: var(--wedding-yellow-bright);
-
-  border-radius: 0 0 3px 3px;
-}
-
-.nav-item:first-child.active::before {
-  border-radius: 22px 0 0 0;
-}
-
-.nav-item:last-child.active::before {
-  border-radius: 0 22px 0 0;
-}
-
-.nav-item:hover {
-  color: #1d3fa3;
-}
-
-.nav-item:hover .nav-label-cn {
-  color: #1d3fa3;
-}
-
-/* -----------------------
-   DESKTOP
------------------------ */
+/* =========================
+   DESKTOP NAVIGATION
+========================= */
 
 @media (min-width: 768px) {
+  #navbar {
+    position: sticky;
+    top: 0;
+
+    z-index: 9999;
+
+    background: rgba(255, 252, 245, 0.97);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid rgba(173, 151, 112, 0.25);
+  }
+
   .bottom-nav {
-    width: 500px;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 20px;
+    max-width: 1200px;
+    height: 84px;
 
-    height: 82px;
+    margin: 0 auto;
+    padding: 0 clamp(24px, 4vw, 60px);
 
-    border: 1px solid #ddd;
-    border-radius: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    background: transparent;
+  }
 
-    overflow: hidden;
+  /* =========================
+     WEDDING WORDMARK
+  ========================= */
+
+  .nav-brand {
+    display: block;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    color: var(--wedding-blue-dark);
+
+    cursor: pointer;
+  }
+
+  .nav-brand span {
+    color: var(--wedding-yellow);
+    font-style: italic;
+
+    margin: 0 2px;
+  }
+
+  /* =========================
+     NAVIGATION LINKS
+  ========================= */
+
+  .nav-links {
+    height: 100%;
+
+    gap: clamp(12px, 2.5vw, 36px);
+  }
+
+  .nav-item {
+    height: 100%;
+
+    padding: 0 6px;
+    gap: 4px;
+
+    color: #625e58;
+  }
+
+  /* Hide all Font Awesome icons on desktop */
+
+  .nav-item i,
+  .nav-item svg {
+    display: none !important;
+  }
+
+  .nav-label-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .nav-label-cn {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #77736b;
+  }
+
+  /* =========================
+     ACTIVE & HOVER STATES
+  ========================= */
+
+  .nav-item:hover,
+  .nav-item.active {
+    color: var(--wedding-blue-dark);
+  }
+
+  .nav-item.active .nav-label-en {
+    font-weight: 600;
+  }
+
+  .nav-item:hover .nav-label-cn,
+  .nav-item.active .nav-label-cn {
+    color: var(--wedding-blue-dark);
+  }
+
+  /* =========================
+     RSVP BUTTON
+  ========================= */
+
+  .nav-rsvp {
+    height: 48px;
+    min-width: 92px;
+
+    padding: 0 20px;
+    gap: 3px;
+
+    border: 1px solid var(--wedding-blue-dark);
+    border-radius: 0;
+
+    color: var(--wedding-blue-dark);
+
+    transition:
+      background 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .nav-rsvp:hover,
+  .nav-rsvp.active {
+    background: var(--wedding-blue-dark);
+    color: #fffcf5;
+  }
+
+  .nav-rsvp:hover .nav-label-cn,
+  .nav-rsvp.active .nav-label-cn {
+    color: #fffcf5;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item,
+  .nav-rsvp {
+    transition: none;
   }
 }

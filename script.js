@@ -78,7 +78,15 @@ async function loadPage(pageName, navigationType = 'push') {
     cleanupCarousel = initializeAboutCarousel();
 
     document.querySelectorAll('.nav-item').forEach((item) => {
-      item.classList.toggle('active', item.dataset.page === pageName);
+      const isActive = item.dataset.page === pageName;
+
+      item.classList.toggle('active', isActive);
+
+      if (isActive) {
+        item.setAttribute('aria-current', 'page');
+      } else {
+        item.removeAttribute('aria-current');
+      }
     });
 
     window.scrollTo({

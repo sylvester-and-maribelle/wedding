@@ -5,7 +5,6 @@
 .home-content {
   width: 100%;
   min-height: 100vh;
-
   background-color: #fffcf5;
 }
 
@@ -15,9 +14,8 @@
 
 .hero {
   width: 100%;
-  height: 80vh;
 
-  box-sizing: border-box;
+  min-height: calc(100dvh - 85px);
 
   display: flex;
   flex-direction: column;
@@ -26,29 +24,30 @@
 
   text-align: center;
 
-  padding: 28px 28px 100px;
+  padding: 40px 28px 50px;
 
   background-color: #fffcf5;
 
-  background-image: url('../assets/background3.png');
+  background-image:
+    linear-gradient(rgba(255, 252, 245, 0.22), rgba(255, 252, 245, 0.22)),
+    url('../assets/background3.png');
+
   background-repeat: no-repeat;
   background-position: center;
-  background-size: 100% 100%;
-
-  overflow: hidden;
+  background-size: cover;
 }
 
 /* =========================
-   MONOGRAM
+   WEDDING MONOGRAM
 ========================= */
 
 .monogram {
   display: block;
 
-  width: min(300px, 65vw);
+  width: clamp(145px, 13vw, 180px);
   height: auto;
 
-  margin-bottom: 25px;
+  margin-bottom: 28px;
 
   animation: monogramEntrance 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -56,26 +55,22 @@
 @keyframes monogramEntrance {
   0% {
     opacity: 0;
-    transform: scale(0.88);
-    filter: blur(3px);
-  }
-
-  60% {
-    opacity: 1;
+    transform: scale(0.92);
   }
 
   100% {
     opacity: 1;
     transform: scale(1);
-    filter: blur(0);
   }
 }
 
 /* =========================
-   HERO TEXT
+   HERO TYPOGRAPHY
 ========================= */
 
 .hero-text {
+  width: 100%;
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -94,59 +89,98 @@
 }
 
 .hero-eyebrow {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
 
   font-family: 'Montserrat', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 500;
 
-  letter-spacing: 5px;
+  letter-spacing: 4px;
 
-  color: var(--wedding-yellow);
+  color: #8c6817;
 }
 
+/* =========================
+   COUPLE'S NAMES
+========================= */
+
 .hero-text h1 {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+
+  gap: clamp(10px, 1.5vw, 24px);
+
   margin: 0;
 
   font-family: 'Cormorant Garamond', serif;
-  font-size: 48px;
-  line-height: 1;
-
+  font-size: clamp(56px, 6.2vw, 90px);
   font-weight: 500;
+  line-height: 1;
 
   color: var(--wedding-blue-dark);
 }
 
-.hero-text h1 span {
-  color: var(--wedding-yellow);
-  font-style: italic;
+.hero-name {
+  color: var(--wedding-blue-dark);
+
+  white-space: nowrap;
 }
 
+.hero-amp {
+  color: #a77c16;
+
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* =========================
+   DECORATIVE DIVIDER
+========================= */
+
+.hero-divider {
+  width: 44px;
+  height: 1px;
+
+  margin: 28px 0 23px;
+
+  background: #cda75d;
+}
+
+/* =========================
+   DATE AND LOCATION
+========================= */
+
 .hero-date {
-  margin: 20px 0 0;
+  margin: 0;
 
   font-family: 'Montserrat', sans-serif;
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
 
-  letter-spacing: 3px;
+  letter-spacing: 2.8px;
 
-  color: #4f4b45;
+  color: var(--wedding-blue-dark);
 }
 
 .hero-location {
-  margin: 8px 0 0;
+  margin: 11px 0 0;
 
   font-family: 'Montserrat', sans-serif;
-  font-size: 16px;
+  font-size: 11px;
+  font-weight: 400;
 
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
 
   color: #5f5a54;
 }
 
 /* =========================
-   HERO RSVP BUTTON
+   SHARED RSVP BUTTON
+
+   Original styling retained
+   for the Schedule page.
 ========================= */
 
 .hero-rsvp {
@@ -173,6 +207,8 @@
 
   color: #ffffff;
 
+  cursor: pointer;
+
   transition:
     background 0.25s ease,
     color 0.25s ease,
@@ -189,7 +225,6 @@
 
 .hero-rsvp:hover {
   background: #f4c900;
-  cursor: pointer;
   color: var(--wedding-blue-dark);
 
   transform: translateY(-2px);
@@ -211,9 +246,50 @@
   box-shadow: none;
 }
 
-/* Added by JavaScript so content remains visible without scroll observation. */
+/* =========================
+   HOMEPAGE RSVP BUTTON
+
+   Scoped to the hero so the
+   Schedule page is unaffected.
+========================= */
+
+.hero .hero-rsvp {
+  margin-top: 32px;
+
+  min-height: 44px;
+
+  padding: 14px 26px;
+
+  background: rgba(255, 252, 245, 0.22);
+
+  border: 1px solid var(--wedding-blue-dark);
+  border-radius: 0;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  letter-spacing: 2px;
+
+  color: var(--wedding-blue-dark);
+}
+
+.hero .hero-rsvp:hover {
+  background: var(--wedding-blue-dark);
+
+  color: #fffcf5;
+
+  transform: none;
+  box-shadow: none;
+}
+
+/* =========================
+   SCROLL REVEAL
+========================= */
+
 .page-reveal {
-  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  transition:
+    opacity 0.65s ease-out,
+    transform 0.65s ease-out;
 }
 
 .page-reveal-pending {
@@ -221,13 +297,416 @@
   transform: translateY(16px);
 }
 
+/* =========================
+   COUPLE NOTE
+========================= */
+
+.couple-section {
+  width: 100%;
+  max-width: 1120px;
+
+  margin: 0 auto;
+
+  padding: 100px 48px 120px;
+}
+
+/* =========================
+   EDITORIAL LAYOUT
+========================= */
+
+.couple-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+
+  gap: clamp(48px, 7vw, 90px);
+}
+
+/* =========================
+   WEDDING PHOTOGRAPH
+========================= */
+
+.couple-photo-wrapper {
+  position: relative;
+
+  width: 100%;
+  max-width: 480px;
+
+  margin: 0 auto;
+}
+
+/* Top-left decorative border */
+
+.couple-photo-wrapper::before {
+  content: '';
+
+  position: absolute;
+  top: -12px;
+  left: -12px;
+
+  width: 55%;
+  height: 55%;
+
+  border-top: 2px solid var(--wedding-yellow);
+  border-left: 2px solid var(--wedding-yellow);
+
+  pointer-events: none;
+}
+
+/* Bottom-right decorative border */
+
+.couple-photo-wrapper::after {
+  content: '';
+
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+
+  width: 55%;
+  height: 55%;
+
+  border-bottom: 2px solid var(--wedding-yellow);
+  border-right: 2px solid var(--wedding-yellow);
+
+  pointer-events: none;
+}
+
+.couple-photo {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  aspect-ratio: 4 / 5;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 0;
+}
+
+/* =========================
+   WELCOME HEADING
+========================= */
+
+.couple-intro {
+  margin-bottom: 30px;
+}
+
+.couple-intro h2 {
+  margin: 0;
+
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.2vw, 56px);
+  font-weight: 500;
+
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+
+  color: var(--wedding-blue-dark);
+}
+
+.couple-title-cn {
+  margin: 12px 0 0;
+
+  font-family: var(--font-chinese);
+  font-size: 17px;
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: 2px;
+
+  color: var(--wedding-blue-dark);
+}
+
+/* =========================
+   WELCOME MESSAGE
+========================= */
+
+.couple-message {
+  min-width: 0;
+
+  color: var(--text);
+}
+
+.welcome-copy {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+
+  line-height: 1.9;
+}
+
+.welcome-copy p {
+  margin: 0 0 16px;
+}
+
+.welcome-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* Chinese message */
+
+.welcome-copy-cn {
+  font-family: var(--font-chinese);
+  font-size: 15px;
+
+  line-height: 2;
+}
+
+/* =========================
+   LANGUAGE DIVIDER
+========================= */
+
+.welcome-divider {
+  width: 36px;
+  height: 1px;
+
+  margin: 25px 0;
+
+  background: #cda75d;
+}
+
+/* =========================
+   COUPLE SIGNATURE
+========================= */
+
+.couple-signoff {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: 30px;
+}
+
+.couple-signoff span {
+  margin-bottom: 6px;
+
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 400;
+  font-style: italic;
+
+  color: var(--text-light);
+}
+
+.couple-signoff strong {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 500;
+  font-style: italic;
+
+  line-height: 1.2;
+
+  color: var(--wedding-blue-dark);
+}
+
+/* =========================
+   WELCOME SECTION
+   TABLET & MOBILE
+========================= */
+
+@media (max-width: 900px) {
+  .couple-section {
+    max-width: 560px;
+
+    padding: 70px 32px 110px;
+  }
+
+  .couple-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 45px;
+  }
+
+  .couple-photo-wrapper {
+    width: 92%;
+    max-width: 380px;
+  }
+
+  .couple-message {
+    text-align: center;
+  }
+
+  .couple-intro {
+    margin-bottom: 24px;
+  }
+
+  .couple-intro h2 {
+    font-size: 40px;
+  }
+
+  .couple-title-cn {
+    font-size: 16px;
+  }
+
+  .welcome-copy {
+    font-size: 15px;
+  }
+
+  .welcome-divider {
+    margin: 24px auto;
+  }
+
+  .couple-signoff {
+    align-items: center;
+
+    margin-top: 28px;
+  }
+
+  .couple-signoff strong {
+    font-size: 30px;
+  }
+}
+
+/* =========================
+   MOBILE HERO
+
+   Previous styling retained
+========================= */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: calc(100svh - 74px - env(safe-area-inset-bottom, 0px));
+
+    padding: 35px 22px 42px;
+
+    background-position: center;
+    background-size: cover;
+  }
+
+  .monogram {
+    width: 145px;
+    margin-bottom: 24px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 14px;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .hero-text h1 {
+    flex-direction: column;
+    align-items: center;
+
+    gap: 2px;
+
+    font-size: clamp(48px, 13vw, 60px);
+    line-height: 0.98;
+  }
+
+  .hero-amp {
+    font-size: 0.58em;
+    line-height: 1;
+  }
+
+  .hero-divider {
+    width: 35px;
+    margin: 21px 0 18px;
+  }
+
+  .hero-date {
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .hero-location {
+    margin-top: 9px;
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-rsvp {
+    margin-top: 22px;
+
+    min-width: 140px;
+    padding: 12px 20px;
+
+    font-size: 10px;
+  }
+
+  .hero .hero-rsvp {
+    margin-top: 25px;
+    padding: 12px 22px;
+
+    font-size: 10px;
+    letter-spacing: 1.8px;
+  }
+
+  .couple-section {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* =========================
+   SHORT MOBILE SCREENS
+
+   Previous styling retained
+========================= */
+
+@media (max-width: 767px) and (max-height: 700px) {
+  .hero {
+    padding: 24px 20px 30px;
+  }
+
+  .monogram {
+    width: 110px;
+    margin-bottom: 15px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 10px;
+
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+
+  .hero-text h1 {
+    font-size: 44px;
+  }
+
+  .hero-divider {
+    margin: 16px 0;
+  }
+
+  .hero-date {
+    font-size: 12px;
+  }
+
+  .hero-location {
+    font-size: 10px;
+  }
+
+  .hero-rsvp {
+    margin-top: 17px;
+    padding: 10px 18px;
+  }
+
+  .hero .hero-rsvp {
+    margin-top: 20px;
+    padding: 10px 20px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
 @media (prefers-reduced-motion: reduce) {
   .monogram,
   .hero-text {
     animation: none;
     opacity: 1;
     transform: none;
-    filter: none;
   }
 
   .page-reveal,
@@ -245,377 +724,5 @@
   .hero-rsvp:active,
   .hero-rsvp:hover span {
     transform: none;
-  }
-}
-
-/* =========================
-   COUPLE NOTE
-========================= */
-
-.couple-section {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 100px 40px 160px;
-}
-
-/* Heading */
-
-.couple-heading {
-  text-align: center;
-  margin-bottom: 45px;
-}
-
-.couple-heading p {
-  margin: 0 0 12px;
-
-  font-family: 'Montserrat', sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 5px;
-
-  color: var(--wedding-yellow);
-}
-
-.couple-heading span {
-  color: var(--wedding-blue);
-  font-size: 12px;
-}
-
-/* Layout */
-
-.couple-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 65px;
-}
-
-/* Photo */
-
-.couple-photo-wrapper {
-  position: relative;
-}
-
-/* little decorative yellow edge */
-
-.couple-photo-wrapper::before {
-  content: '';
-
-  position: absolute;
-  top: -10px;
-  left: -10px;
-
-  width: 55%;
-  height: 55%;
-
-  border-top: 2px solid var(--wedding-yellow);
-  border-left: 2px solid var(--wedding-yellow);
-
-  z-index: 0;
-}
-
-.couple-photo {
-  position: relative;
-  z-index: 1;
-
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-
-  object-fit: cover;
-
-  border-radius: 3px;
-}
-
-/* =========================
-   MESSAGE
-========================= */
-
-.couple-message {
-  font-family: 'Montserrat', sans-serif;
-
-  /* darker for readability without making it bold */
-  color: #45413d;
-}
-
-.couple-message > p {
-  margin: 0 0 22px;
-
-  font-size: 15px;
-  line-height: 1.9;
-  font-weight: 400;
-}
-
-.couple-message .cn {
-  display: block;
-  margin-top: 8px;
-
-  font-family: 'Noto Serif SC', serif;
-  font-size: 15px;
-  line-height: 1.9;
-  font-weight: 400;
-
-  /* same readable contrast as English */
-  color: #45413d;
-}
-
-/* =========================
-   SIGNATURE
-========================= */
-
-.couple-signoff {
-  margin-top: 38px;
-
-  display: flex;
-  flex-direction: column;
-}
-
-.couple-signoff span {
-  margin-bottom: 4px;
-
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 18px;
-  font-style: italic;
-
-  color: #5f5a54;
-}
-
-.couple-signoff strong {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 28px;
-  font-weight: 500;
-
-  color: var(--wedding-blue);
-}
-
-/* =========================
-   DIVIDER
-========================= */
-
-.msg-divider {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 15px;
-  margin-top: 25px;
-}
-
-.msg-divider::before,
-.msg-divider::after {
-  content: '';
-
-  height: 1px;
-  flex: 1;
-
-  background: #eee;
-}
-
-.msg-divider span {
-  flex-shrink: 0;
-
-  color: #d5aa00;
-  font-size: 14px;
-  line-height: 1;
-}
-
-/* =========================
-   DESKTOP
-========================= */
-
-@media (min-width: 768px) {
-  .hero {
-    height: calc(100dvh - 100px);
-
-    padding: 40px 28px 60px;
-  }
-
-  .monogram {
-    width: 280px;
-  }
-
-  .couple-section {
-    min-height: 100vh;
-    max-width: 1100px;
-
-    margin: 0 auto;
-    padding: 70px 40px 120px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .couple-heading {
-    margin-bottom: 45px;
-  }
-
-  .couple-layout {
-    grid-template-columns: 1fr 0.9fr;
-    gap: 70px;
-  }
-
-  .couple-photo-wrapper {
-    max-width: 420px;
-    width: 100%;
-
-    justify-self: center;
-  }
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 767px) {
-  .hero {
-    height: 75dvh;
-
-    /* Prevents hero content from being clipped
-       on shorter phones such as iPhone SE */
-    min-height: 620px;
-
-    padding: 40px 24px 80px;
-
-    background-size: 100% 100%;
-    background-position: center;
-  }
-
-  .monogram {
-    width: min(230px, 68vw);
-
-    margin-bottom: 18px;
-  }
-
-  .hero-text h1 {
-    font-size: 38px;
-  }
-
-  .hero-eyebrow {
-    font-size: 15px;
-    letter-spacing: 4px;
-  }
-
-  .hero-date {
-    font-size: 20px;
-    letter-spacing: 2.5px;
-  }
-
-  .hero-location {
-    font-size: 16px;
-    letter-spacing: 2px;
-  }
-
-  .hero-rsvp {
-    margin-top: 22px;
-
-    min-width: 140px;
-    padding: 12px 20px;
-
-    font-size: 10px;
-  }
-
-  .couple-section {
-    padding: 70px 28px 130px;
-  }
-
-  .couple-heading {
-    margin-bottom: 40px;
-  }
-
-  .couple-layout {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    gap: 40px;
-  }
-
-  .couple-photo-wrapper {
-    width: 88%;
-    max-width: 360px;
-  }
-
-  .couple-message {
-    width: 100%;
-    max-width: 440px;
-
-    text-align: center;
-  }
-
-  .couple-message > p {
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-  .couple-message .cn {
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-  .couple-signoff {
-    margin-top: 30px;
-
-    align-items: center;
-  }
-
-  .couple-signoff strong {
-    font-size: 26px;
-  }
-
-  .msg-divider {
-    gap: 10px;
-    width: 100%;
-  }
-
-  .msg-divider span {
-    font-size: 12px;
-  }
-}
-
-/* =========================
-   SHORT MOBILE SCREENS
-   e.g. iPhone SE
-========================= */
-
-@media (max-width: 767px) and (max-height: 700px) {
-  .hero {
-    min-height: 590px;
-
-    padding: 22px 22px 35px;
-  }
-
-  .monogram {
-    width: min(190px, 58vw);
-
-    margin-bottom: 12px;
-  }
-
-  .hero-eyebrow {
-    margin-bottom: 8px;
-
-    font-size: 12px;
-    letter-spacing: 3.5px;
-  }
-
-  .hero-text h1 {
-    font-size: 34px;
-  }
-
-  .hero-date {
-    margin-top: 14px;
-
-    font-size: 17px;
-  }
-
-  .hero-location {
-    margin-top: 6px;
-
-    font-size: 14px;
-  }
-
-  .hero-rsvp {
-    margin-top: 17px;
-
-    padding: 10px 18px;
   }
 }
